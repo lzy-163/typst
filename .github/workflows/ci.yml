@@ -65,5 +65,9 @@ jobs:
         with:
           toolchain: nightly-2023-09-13
       - uses: Swatinem/rust-cache@v2
-      - run: cargo install cargo-fuzz
+      - run: |
+          if ! rustup toolchain list | grep -q '^stable-'; then
+            rustup toolchain install stable --profile minimal
+          fi
+          cargo +stable install cargo-fuzz
       - run: cd tests/fuzz && cargo fuzz build --dev
